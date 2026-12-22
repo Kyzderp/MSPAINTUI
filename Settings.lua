@@ -36,6 +36,53 @@ local function CreateSettingsMenu()
             width = "full",
         },
         {
+            type = "checkbox",
+            name = "Reticle",
+            tooltip = "Use Paint textures for the reticle. |cFF0000Warning:|r this could conflict with other addons that do things related to the reticle!",
+            default = false,
+            getFunc = function()
+                return MSP.savedOptions.reticle.enable
+            end,
+            setFunc = function(value)
+                MSP.savedOptions.reticle.enable = value
+            end,
+            width = "full",
+            requiresReload = true,
+        },
+        {
+            type = "checkbox",
+            name = "    Use circle",
+            tooltip = "Use an artistic circle for the reticle instead of 4 triangles",
+            default = false,
+            getFunc = function()
+                return MSP.savedOptions.reticle.circle
+            end,
+            setFunc = function(value)
+                MSP.savedOptions.reticle.circle = value
+            end,
+            width = "full",
+            requiresReload = true,
+            disabled = function() return not MSP.savedOptions.reticle.enable end,
+        },
+        {
+            type = "slider",
+            name = "    Reticle alpha",
+            tooltip = "The opacity of the reticle",
+            min = 0,
+            max = 100,
+            step = 10,
+            default = 60,
+            width = "full",
+            getFunc = function() return MSP.savedOptions.reticle.alpha * 100 end,
+            setFunc = function(value)
+                MSP.savedOptions.reticle.alpha = value / 100
+                if (MSPAINTUIReticleLayer) then -- may not be inited if turning it on during this reload
+                    MSPAINTUIReticleLayer:SetAlpha(MSP.savedOptions.reticle.alpha)
+                end
+            end,
+            disabled = function() return not MSP.savedOptions.reticle.enable end,
+        },
+        {
             type = "divider",
             width = "half",
         },
@@ -105,7 +152,7 @@ local function CreateSettingsMenu()
 @BirdSalad - Grave Lord, Dawn's Wrath, Dual Wield, Ardent Flame (pre-U49), Support, Restoring Light, Bone Tyrant, Animal Companions, Living Death, Resolving Vigor, Dragon Leap & morphs
 @Thepinja - Daedric Summoning, Storm Calling, Dark Magic, Armor, Soul Magic, Mages Guild
 @Eashi - Destruction Staff, Trample, Psijic Order, Expert Hunter
-@BortSmithson - Bow, Draconic Power (pre-U49)
+@BortSmithson - Bow, Draconic Power (pre-U49), reticle
 @M0R_Gaming - Winter's Embrace, Alliance War Ranks
 @Plonkerr - Werewolf
 @Lykeion - Siphoning

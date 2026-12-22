@@ -21,6 +21,11 @@ local defaultOptions = {
         ["Guild"] = true,
         ["Alliance War"] = true,
     },
+    reticle = {
+        enable = false,
+        circle = false,
+        alpha = 0.6,
+    },
 }
 
 
@@ -88,6 +93,18 @@ local function Initialize()
         }
         for _, path in ipairs(icons) do
             RedirectTexture("/esoui/art/" .. path, "MSPAINTUI/art/ui/" .. path)
+        end
+    end
+
+    if (MSP.savedOptions.reticle.enable) then
+        local hackyReticle = WINDOW_MANAGER:CreateControl("MSPAINTUIReticleLayer", ZO_ReticleContainer, CT_CONTROL)
+        hackyReticle:SetAlpha(MSP.savedOptions.reticle.alpha)
+        ZO_ReticleContainerReticle:SetParent(hackyReticle)
+
+        if (MSP.savedOptions.reticle.circle) then
+            RedirectTexture("/esoui/art/reticle/reticleanim.dds", "MSPAINTUI/art/ui/reticle/reticleanimcircle.dds")
+        else
+            RedirectTexture("/esoui/art/reticle/reticleanim.dds", "MSPAINTUI/art/ui/reticle/reticleanim.dds")
         end
     end
 end
