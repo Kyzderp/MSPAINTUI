@@ -106,6 +106,11 @@ local function Initialize()
         else
             RedirectTexture("/esoui/art/reticle/reticleanim.dds", "MSPAINTUI/art/ui/reticle/reticleanim.dds")
         end
+
+        local hackyStealth = WINDOW_MANAGER:CreateControl("MSPAINTUIReticleStealthLayer", ZO_ReticleContainerStealthIcon, CT_CONTROL)
+        hackyStealth:SetAlpha(MSP.savedOptions.reticle.alpha)
+        ZO_ReticleContainerStealthIconStealthEye:SetParent(hackyStealth)
+        RedirectTexture("/esoui/art/stealth/stealth_64.dds", "MSPAINTUI/art/ui/reticle/stealth_64.dds")
     end
 end
 

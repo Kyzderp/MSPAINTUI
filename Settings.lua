@@ -78,6 +78,7 @@ local function CreateSettingsMenu()
                 MSP.savedOptions.reticle.alpha = value / 100
                 if (MSPAINTUIReticleLayer) then -- may not be inited if turning it on during this reload
                     MSPAINTUIReticleLayer:SetAlpha(MSP.savedOptions.reticle.alpha)
+                    MSPAINTUIReticleStealthLayer:SetAlpha(MSP.savedOptions.reticle.alpha)
                 end
             end,
             disabled = function() return not MSP.savedOptions.reticle.enable end,
